@@ -13,9 +13,11 @@
    COLOUR and TYPE: azul institucional dominante, vino como acento, blanco; Red Hat Display + Red Hat Text
    LAYOUT: banda superior con título y anillo, fila de secciones, una columna de tarjetas, resumen final */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#16192b,#eef1fb);--muted:light-dark(#5b6075,#a9b0c8);
---blue:#2852A8;--blue2:light-dark(#eaf0fa,#16264f);--crim:#A90046;--crim2:light-dark(#fbeaf1,#3a1428);
---ok:#1f8a4c;--ok2:light-dark(#e6f5ec,#123524);--card:light-dark(#f4f6fa,#121e42);--line:light-dark(#dfe3ec,#26365f)}
+--bg:#ffffff;--ink:#16192b;--muted:#5b6075;
+--blue:#2852A8;--blue2:#eaf0fa;--crim:#A90046;--crim2:#fbeaf1;
+--ok:#1f8a4c;--ok2:#e6f5ec;--card:#f4f6fa;--line:#dfe3ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1430;--ink:#eef1fb;--muted:#a9b0c8;--blue2:#16264f;--crim2:#3a1428;--ok2:#123524;--card:#121e42;--line:#26365f}}
+:root[data-theme=dark]{--bg:#0b1430;--ink:#eef1fb;--muted:#a9b0c8;--blue2:#16264f;--crim2:#3a1428;--ok2:#123524;--card:#121e42;--line:#26365f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
@@ -84,8 +86,13 @@ main{max-width:1000px;margin:auto;padding:28px max(5vw,16px) 56px}
 </div></header>
 <nav><div class="in" id="nav"></div></nav>
 <main id="main"></main>
+<noscript><p style="padding:20px">Activa JavaScript para usar los ejercicios.</p></noscript>
 <script>
-{
+window.onerror=function(m,u,l){var el=document.getElementById('main');if(el&&!el.children.length){el.innerHTML='<p style="padding:20px;color:#A90046">No se pudieron cargar los ejercicios en este navegador. Error: '+String(m).replace(/</g,'&lt;')+' (línea '+l+')</p>';}};
+</script>
+<script>
+(function(){
+"use strict";
 const DATA = {"note": "Ejercicios de práctica elaborados para la clase, sin carácter oficial. Las respuestas no se guardan ni se envían: el puntaje es solo para tu autoevaluación.", "secs": [{"short": "Errores", "title": "Detecta el error de la pregunta", "lab": "Pregunta", "desc": "Identifica qué problema tiene cada pregunta de cuestionario. Una de ellas está bien redactada.", "o": ["Ambigua", "Sugestiva", "Doble pregunta", "Lenguaje técnico", "Opciones incompletas", "Correcta"], "items": [{"q": "¿No le parece que nuestro excelente servicio merece una buena calificación?", "a": 1, "e": "Induce la respuesta («excelente», «no le parece»). Mejor: «¿Cómo calificaría el servicio recibido?» con una escala."}, {"q": "¿Usa usted el servicio con frecuencia?", "a": 0, "e": "«Con frecuencia» significa cosas distintas para cada persona. Mejor: «En el último mes, ¿cuántas veces usó el servicio?»."}, {"q": "¿Está satisfecho con la rapidez y la amabilidad del personal?", "a": 2, "e": "Pregunta por dos cosas a la vez: alguien puede estar satisfecho con una y no con la otra. Sepárala en dos preguntas."}, {"q": "¿Considera adecuado el lead time del proceso de fulfillment?", "a": 3, "e": "Usa jerga que el encuestado puede no entender. Mejor: «¿Cuánto tiempo tardó en recibir su pedido?»."}, {"q": "¿Cuál es su edad?  □ 18 a 25  □ 26 a 35", "a": 4, "e": "Faltan opciones para menores de 18 y mayores de 35. Las opciones deben cubrir todos los casos sin superponerse."}, {"q": "En el último mes, ¿cuántas veces visitó la agencia?  □ Ninguna  □ 1 a 2  □ 3 a 4  □ 5 o más", "a": 5, "e": "Periodo claro, lenguaje sencillo y opciones completas que no se superponen."}, {"q": "Todos saben que la atención es lenta; ¿cuánto tiempo esperó usted?", "a": 1, "e": "La introducción condiciona la respuesta. Pregunta solo por el tiempo de espera, sin juicios previos."}, {"q": "¿Qué opina del local, los precios y los horarios?", "a": 2, "e": "Mezcla tres temas en una sola pregunta. Haz una pregunta por tema."}]}, {"short": "Tipos", "title": "¿Qué tipo de pregunta es?", "lab": "Pregunta", "desc": "Clasifica cada pregunta según su formato de respuesta.", "o": ["Cerrada (Sí/No)", "Escala de valoración", "Selección múltiple", "Abierta breve"], "items": [{"q": "¿Recomendaría este servicio a un familiar?  Sí / No", "a": 0, "e": "Dos opciones fijas: pregunta cerrada dicotómica, fácil de codificar."}, {"q": "Del 1 al 5, ¿qué tan satisfecho está con el tiempo de espera?", "a": 1, "e": "Mide el nivel de satisfacción en una escala ordenada."}, {"q": "¿Qué medios de pago utiliza? (marque todos los que correspondan)", "a": 2, "e": "Permite elegir varias opciones dentro de una lista."}, {"q": "¿Qué sugerencia haría para mejorar la atención?", "a": 3, "e": "Recoge una respuesta con las propias palabras del participante."}, {"q": "Indique su grado de acuerdo: «El personal explica los trámites con claridad»", "a": 1, "e": "Escala de acuerdo tipo Likert (de totalmente en desacuerdo a totalmente de acuerdo)."}, {"q": "¿Ha presentado algún reclamo en los últimos seis meses?  Sí / No", "a": 0, "e": "Respuesta cerrada con dos opciones y un periodo bien definido."}]}, {"short": "Técnica", "title": "¿Qué técnica usarías?", "lab": "Necesidad", "desc": "Elige la técnica de recolección más adecuada para cada necesidad de información.", "o": ["Encuesta", "Entrevista", "Revisión documental"], "items": [{"q": "Conocer qué porcentaje de clientes está satisfecho con el horario de atención.", "a": 0, "e": "Un porcentaje de muchas personas se obtiene con un cuestionario estructurado."}, {"q": "Comprender cómo decide la jefa de bodega cuándo reponer productos.", "a": 1, "e": "Un proceso de decisión se comprende conversando con un informante clave."}, {"q": "Verificar qué establece el manual de procedimientos de caja.", "a": 2, "e": "La fuente es un documento institucional: se analiza con una ficha de revisión."}, {"q": "Identificar cuántos reclamos se registraron por mes en 2025.", "a": 2, "e": "Los registros administrativos ya contienen esa información; no hace falta preguntar a nadie."}, {"q": "Conocer las experiencias del personal con el nuevo sistema informático.", "a": 1, "e": "Las experiencias y percepciones requieren profundidad: entrevista con guía de preguntas."}, {"q": "Medir la frecuencia de uso de la aplicación móvil entre 60 socios.", "a": 0, "e": "Frecuencias en un grupo amplio: encuesta con preguntas cerradas."}]}, {"short": "Ética y campo", "title": "Ética y trabajo de campo", "lab": "Afirmación", "desc": "Indica si cada afirmación es verdadera o falsa.", "o": ["Verdadero", "Falso"], "items": [{"q": "Si la gerencia autorizó el estudio, ya no hace falta pedir consentimiento a cada participante.", "a": 1, "e": "El permiso institucional da acceso a la organización, pero no reemplaza el consentimiento voluntario de cada persona."}, {"q": "Una cita breve en el informe debe proteger la identidad del entrevistado.", "a": 0, "e": "Se usan códigos o seudónimos (por ejemplo, «Informante 2») para resguardar la confidencialidad."}, {"q": "En una práctica de aula se pueden recolectar datos personales reales de clientes sin permiso, porque es solo un ejercicio.", "a": 1, "e": "En el aula se usan datos simulados si no existen permisos; la protección de datos personales aplica siempre."}, {"q": "La prueba piloto sirve para detectar preguntas confusas antes de la aplicación definitiva.", "a": 0, "e": "El piloto revela problemas de redacción, instrucciones, extensión y comprensión."}, {"q": "Respaldar diariamente los datos recolectados es parte del control de calidad.", "a": 0, "e": "El respaldo evita pérdidas y forma parte de la revisión diaria de la información."}, {"q": "El participante puede retirarse del estudio en cualquier momento.", "a": 0, "e": "La participación es voluntaria: retirarse no debe tener consecuencias para la persona."}, {"q": "Si una respuesta no coincide con lo que esperábamos, se puede omitir del análisis.", "a": 1, "e": "Seleccionar respuestas por conveniencia distorsiona los resultados. Se respeta el sentido original de lo dicho."}]}]};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const total = DATA.secs.reduce((a,s)=>a+s.items.length,0);
@@ -136,15 +143,15 @@ function renderSec(){
 function render(){ renderNav(); renderSec(); score(); }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.s !== undefined){ cur = +b.dataset.s; render(); window.scrollTo({top:0}); return; }
+  if (b.dataset.s !== undefined){ cur = +b.dataset.s; render(); window.scrollTo(0,0); return; }
   if (b.dataset.k){ if (b.dataset.k in ans) return; ans[b.dataset.k] = +b.dataset.j; render(); return; }
-  if (b.id==='next'){ cur++; render(); window.scrollTo({top:0}); }
-  if (b.id==='prev'){ cur--; render(); window.scrollTo({top:0}); }
+  if (b.id==='next'){ cur++; render(); window.scrollTo(0,0); }
+  if (b.id==='prev'){ cur--; render(); window.scrollTo(0,0); }
   if (b.id==='reset'){ DATA.secs[cur].items.forEach((it,i)=>delete ans[key(cur,i)]); render(); }
-  if (b.id==='again'){ ans = {}; cur = 0; render(); window.scrollTo({top:0}); }
+  if (b.id==='again'){ ans = {}; cur = 0; render(); window.scrollTo(0,0); }
 });
 render();
-}
+})();
 </script>
 </body>
 </html>
