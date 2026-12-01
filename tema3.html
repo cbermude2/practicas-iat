@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica Tema 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: aula, cercana y clara; cuaderno de práctica para estudiantes
+   IDEA: cuaderno de ejercicios con secciones y marcador de puntaje
+   PICTURE: anillo de progreso grande en la banda superior + tarjetas de ejercicio
+   COLOUR and TYPE: azul institucional dominante, vino como acento, blanco; Red Hat Display + Red Hat Text
+   LAYOUT: banda superior con título y anillo, fila de secciones, una columna de tarjetas, resumen final */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#16192b,#eef1fb);--muted:light-dark(#5b6075,#a9b0c8);
+--blue:#2852A8;--blue2:light-dark(#eaf0fa,#16264f);--crim:#A90046;--crim2:light-dark(#fbeaf1,#3a1428);
+--ok:#1f8a4c;--ok2:light-dark(#e6f5ec,#123524);--card:light-dark(#f4f6fa,#121e42);--line:light-dark(#dfe3ec,#26365f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+.top{background:var(--blue);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top .in{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.kicker{font-size:14px;opacity:.85;margin-bottom:8px}
+.top h1{font-size:clamp(28px,4.6vw,44px)}
+.top p{margin:10px 0 0;max-width:60ch;opacity:.92}
+.ring{width:150px;height:150px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:800 34px "Red Hat Display",sans-serif;display:block}
+.ring span{font-size:13px;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:1000px;margin:auto;display:flex;gap:8px;padding:10px max(5vw,16px);overflow-x:auto}
+nav button{flex:none;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Red Hat Text",sans-serif;cursor:pointer}
+nav button[aria-current=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav button small{font-weight:500;opacity:.8;margin-left:6px}
+main{max-width:1000px;margin:auto;padding:28px max(5vw,16px) 56px}
+.sec-h{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font-size:clamp(24px,3vw,32px)}
+.sec-h p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.q{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.q .n{font:700 13px "Red Hat Display",sans-serif;color:var(--crim);margin-bottom:4px}
+.q .st{font-weight:600;font-size:17px;margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.col{flex-direction:column}
+.opt{min-height:44px;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Red Hat Text",sans-serif;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible,nav button:focus-visible,.btn:focus-visible{outline:3px solid var(--crim);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok2);border-color:var(--ok);color:var(--ink);font-weight:600}
+.opt.wrong{background:var(--crim2);border-color:var(--crim)}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok2)}.fb.no{background:var(--crim2)}
+.fb b{font-family:"Red Hat Display",sans-serif}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;font:600 15px "Red Hat Text",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.sum{background:var(--blue2);border-radius:14px;padding:22px}
+.sum h2{font-size:28px;margin-bottom:6px}
+.bars{display:grid;gap:10px;margin-top:16px}
+.bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.bar .p{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:22px}
+@media(max-width:600px){.top .in{grid-template-columns:1fr}.ring{width:120px;height:120px}.bar{grid-template-columns:1fr 3.5em}.bar .t{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:no-preference){.ring circle.fg{transition:stroke-dashoffset .5s ease}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div>
+    <div class="kicker">Investigación Aplicada y Titulación · UCSG TEC</div>
+    <h1>Práctica: enfoques y tipos de estudio</h1>
+    <p>Cuatro secciones con retroalimentación inmediata: enfoque, alcance, delimitación y viabilidad. Responde, lee la explicación y revisa tu puntaje al final.</p>
+  </div>
+  <div class="ring" aria-live="polite">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="12"/>
+    <circle class="fg" id="rg" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+    <div class="v"><b id="sc">0</b><span id="sc2">de 0 aciertos</span></div>
+  </div>
+</div></header>
+<nav><div class="in" id="nav"></div></nav>
+<main id="main"></main>
+<script>
+{
+const DATA = {"note": "Ejercicios de práctica elaborados para la clase, sin carácter oficial. Las respuestas no se guardan ni se envían: el puntaje es solo para tu autoevaluación.", "secs": [{"short": "Enfoque", "title": "¿Cuantitativo o cualitativo?", "lab": "Pregunta", "desc": "Lee cada pregunta de investigación y decide si necesita medir (datos numéricos) o comprender (experiencias, relatos, documentos).", "o": ["Cuantitativo", "Cualitativo"], "items": [{"q": "¿Qué porcentaje de socios utiliza la banca móvil al menos una vez por semana?", "a": 0, "e": "Pide un porcentaje: se mide con una encuesta estructurada y se analiza con estadística descriptiva."}, {"q": "¿Cómo viven los comerciantes el proceso de solicitar un microcrédito?", "a": 1, "e": "Busca comprender experiencias desde la voz de los participantes: entrevistas abiertas e interpretación contextual."}, {"q": "¿Cuál es el tiempo promedio de entrega de pedidos en una distribuidora durante marzo de 2026?", "a": 0, "e": "Un promedio de tiempo es una medición de una variable numérica."}, {"q": "¿Qué significado tiene para los empleados el nuevo sistema de evaluación del desempeño?", "a": 1, "e": "«Significado» indica interés por interpretaciones y percepciones: enfoque cualitativo."}, {"q": "¿Con qué frecuencia se registran descuadres de caja por semana en una agencia?", "a": 0, "e": "Frecuencias por semana: datos numéricos comparables entre periodos."}, {"q": "¿Por qué, según su propia experiencia, los emprendedores evitan llevar registros contables formales?", "a": 1, "e": "Pide razones contadas por los propios actores: se comprende con entrevistas, no con una cifra."}, {"q": "¿Cuántos reclamos por facturación se recibieron por mes durante 2025?", "a": 0, "e": "Conteos mensuales a partir de registros: medición y comparación de resultados."}, {"q": "¿Cómo describen los usuarios su experiencia con la plataforma de trámites en línea?", "a": 1, "e": "Busca descripciones con las palabras de los usuarios: datos narrativos y profundidad descriptiva."}]}, {"short": "Alcance", "title": "¿Exploratorio o descriptivo?", "lab": "Caso", "desc": "Exploratorio: el fenómeno es poco conocido y faltan datos. Descriptivo: se caracteriza una situación actual con información disponible.", "o": ["Exploratorio", "Descriptivo"], "items": [{"q": "Una cooperativa nunca ha estudiado por qué sus socios jóvenes dejan de usar sus servicios y no tiene registros al respecto.", "a": 0, "e": "Problema poco estudiado y sin información sistematizada: primero hay que explorar e identificar variables relevantes."}, {"q": "Una tienda tiene registros de ventas de 12 meses y quiere saber qué productos se venden más en cada mes.", "a": 1, "e": "Hay datos disponibles y se busca caracterizar una situación con frecuencias y tendencias básicas."}, {"q": "Un emprendimiento quiere conocer las primeras impresiones de sus clientes sobre un servicio nuevo que nadie ha evaluado.", "a": 0, "e": "Es una aproximación inicial a un fenómeno nuevo, con flexibilidad metodológica."}, {"q": "Una institución quiere caracterizar el perfil (edad, carrera y jornada) de los estudiantes que usan la biblioteca.", "a": 1, "e": "Mide características observables de un grupo tal como se presentan: estudio descriptivo."}, {"q": "Una pyme percibe «problemas en inventarios», pero no sabe en qué consisten ni en qué etapa ocurren.", "a": 0, "e": "El problema aún no está definido: la exploración ayuda a delimitarlo antes de describirlo o medirlo."}, {"q": "El área financiera quiere presentar el porcentaje de facturas pagadas a tiempo en cada trimestre de 2025.", "a": 1, "e": "Organiza información existente y presenta tendencias básicas para apoyar decisiones."}]}, {"short": "Delimitación", "title": "Elige la opción mejor delimitada", "lab": "Ítem", "desc": "Una buena delimitación precisa el tema, las variables o categorías, el lugar, la población y el periodo, y declara lo que queda fuera.", "items": [{"q": "¿Cuál es el tema mejor delimitado?", "o": ["La satisfacción del cliente en el Ecuador", "La satisfacción del cliente en las ferreterías", "La satisfacción con el tiempo de entrega de los clientes de una ferretería del norte de Guayaquil, enero a marzo de 2026", "Todo sobre la atención al cliente"], "a": 2, "e": "Precisa la variable (satisfacción con el tiempo de entrega), la población, el lugar y el periodo."}, {"q": "Para un proyecto de un semestre basado en registros de la empresa, ¿qué periodo de análisis es más adecuado?", "o": ["Desde el año 2000 hasta la actualidad", "Los últimos 30 años", "El primer semestre de 2026, con registros disponibles", "No hace falta definir un periodo"], "a": 2, "e": "El periodo debe ser coherente con el tiempo de ejecución y con la disponibilidad real de datos."}, {"q": "¿Cuál es una exclusión temática bien declarada?", "o": ["El estudio abarcará todos los aspectos del servicio", "No se analizará la atención en línea, solo la atención presencial", "Se estudiará lo que vaya surgiendo", "Se analizarán todas las sucursales del país"], "a": 1, "e": "Declarar lo que no se aborda evita prometer más de lo que el proyecto puede cumplir."}, {"q": "¿Qué definición de población es más precisa?", "o": ["Todas las personas", "La gente de Guayaquil", "Los clientes en general", "Clientes atendidos en ventanilla de la agencia centro durante abril de 2026"], "a": 3, "e": "Indica quiénes, dónde y cuándo: así se sabe exactamente de quién se recogerá información."}]}, {"short": "Viabilidad", "title": "¿Es viable este estudio?", "lab": "Situación", "desc": "Considera recursos, acceso autorizado a la información, tiempo de ejecución y el nivel de profundidad posible.", "o": ["Viable", "No viable"], "items": [{"q": "Encuestar a 40 clientes de una cafetería, con autorización del propietario, durante dos semanas.", "a": 0, "e": "Población accesible, permiso formal y tiempo suficiente para un estudio descriptivo."}, {"q": "Analizar los estados financieros confidenciales de un banco sin autorización de la institución.", "a": 1, "e": "Sin acceso autorizado no hay estudio posible; además vulnera la ética y la protección de datos."}, {"q": "Entrevistar a 6 informantes clave de una pyme durante un mes.", "a": 0, "e": "Un número reducido de informantes clave es adecuado y manejable para un estudio cualitativo introductorio."}, {"q": "Medir la satisfacción de todos los clientes de supermercados del país en un semestre y sin presupuesto.", "a": 1, "e": "El alcance supera los recursos y el tiempo disponibles: hay que reducir lugar y población."}, {"q": "Revisar estadísticas públicas del Banco Central del Ecuador para describir la tendencia de un indicador en 2025.", "a": 0, "e": "Fuente pública, confiable y disponible: viable para un estudio descriptivo documental."}, {"q": "Demostrar que un nuevo software causó el aumento de ventas, con una encuesta breve a 10 personas.", "a": 1, "e": "Un estudio introductorio no puede demostrar causalidad; reconoce la limitación y plantea un objetivo descriptivo."}]}]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total = DATA.secs.reduce((a,s)=>a+s.items.length,0);
+let ans = {}; // key "s-i" -> chosen index
+let cur = 0;
+const key = (s,i) => s+'-'+i;
+const correctIn = s => DATA.secs[s].items.reduce((a,it,i)=>a+(ans[key(s,i)]===it.a?1:0),0);
+const answeredIn = s => DATA.secs[s].items.filter((it,i)=>key(s,i) in ans).length;
+function score(){
+  const ok = DATA.secs.reduce((a,s,i)=>a+correctIn(i),0);
+  document.getElementById('sc').textContent = ok;
+  document.getElementById('sc2').textContent = 'de ' + total + ' aciertos';
+  document.getElementById('rg').style.strokeDashoffset = 326.7*(1-ok/total);
+}
+function renderNav(){
+  const tabs = DATA.secs.map((s,i)=>`<button data-s="${i}" aria-current="${i===cur}">${esc(s.short)}<small>${answeredIn(i)}/${s.items.length}</small></button>`).join('')
+    + `<button data-s="${DATA.secs.length}" aria-current="${cur===DATA.secs.length}">Resultados</button>`;
+  document.getElementById('nav').innerHTML = tabs;
+}
+function renderSec(){
+  const m = document.getElementById('main');
+  if (cur === DATA.secs.length){
+    const ok = DATA.secs.reduce((a,s,i)=>a+correctIn(i),0);
+    const pct = Math.round(ok/total*100);
+    const msg = pct>=85 ? 'Excelente dominio del tema.' : pct>=70 ? 'Buen avance: revisa las explicaciones de tus errores.' : 'Vuelve a las secciones con menos aciertos y lee la retroalimentación de cada error.';
+    m.innerHTML = `<div class="sum"><h2>${ok} de ${total} aciertos (${pct} %)</h2><p>${msg}</p>
+      <div class="bars">${DATA.secs.map((s,i)=>{const p=Math.round(correctIn(i)/s.items.length*100);return `<div class="bar"><span>${esc(s.short)}</span><div class="t"><i style="width:${p}%"></i></div><span class="p">${correctIn(i)}/${s.items.length}</span></div>`}).join('')}</div>
+      <div class="row"><button class="btn" id="again">Reintentar todo</button></div></div>
+      <p class="note">${esc(DATA.note)}</p>`;
+    return;
+  }
+  const s = DATA.secs[cur];
+  m.innerHTML = `<div class="sec-h"><div><h2>${esc(s.title)}</h2><p>${esc(s.desc)}</p></div></div>` +
+    s.items.map((it,i)=>{
+      const k = key(cur,i), done = k in ans;
+      const opts = (it.o || s.o).map((o,j)=>{
+        let cls = 'opt';
+        if (done){ if (j===it.a) cls+=' right'; else if (j===ans[k]) cls+=' wrong'; }
+        return `<button class="${cls}" data-k="${k}" data-j="${j}" ${done?'disabled':''}>${esc(o)}</button>`;
+      }).join('');
+      const good = done && ans[k]===it.a;
+      return `<div class="q"><div class="n">${esc(s.lab)} ${i+1}</div><div class="st">${esc(it.q)}</div>
+        <div class="opts ${(it.o||s.o).some(o=>o.length>34)?'col':''}">${opts}</div>
+        <div class="fb ${done?'show '+(good?'ok':'no'):''}"><b>${done?(good?'Correcto. ':'Revisa: '):''}</b>${done?esc(it.e):''}</div></div>`;
+    }).join('') +
+    `<div class="row">${cur>0?'<button class="btn ghost" id="prev">Sección anterior</button>':''}<button class="btn" id="next">${cur<DATA.secs.length-1?'Siguiente sección':'Ver resultados'}</button><button class="btn ghost" id="reset">Reiniciar esta sección</button></div>`;
+}
+function render(){ renderNav(); renderSec(); score(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s !== undefined){ cur = +b.dataset.s; render(); window.scrollTo({top:0}); return; }
+  if (b.dataset.k){ if (b.dataset.k in ans) return; ans[b.dataset.k] = +b.dataset.j; render(); return; }
+  if (b.id==='next'){ cur++; render(); window.scrollTo({top:0}); }
+  if (b.id==='prev'){ cur--; render(); window.scrollTo({top:0}); }
+  if (b.id==='reset'){ DATA.secs[cur].items.forEach((it,i)=>delete ans[key(cur,i)]); render(); }
+  if (b.id==='again'){ ans = {}; cur = 0; render(); window.scrollTo({top:0}); }
+});
+render();
+}
+</script>
+</body>
+</html>

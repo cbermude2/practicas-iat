@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Práctica Tema 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: aula, cercana y clara; cuaderno de práctica para estudiantes
+   IDEA: cuaderno de ejercicios con secciones y marcador de puntaje
+   PICTURE: anillo de progreso grande en la banda superior + tarjetas de ejercicio
+   COLOUR and TYPE: azul institucional dominante, vino como acento, blanco; Red Hat Display + Red Hat Text
+   LAYOUT: banda superior con título y anillo, fila de secciones, una columna de tarjetas, resumen final */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#16192b,#eef1fb);--muted:light-dark(#5b6075,#a9b0c8);
+--blue:#2852A8;--blue2:light-dark(#eaf0fa,#16264f);--crim:#A90046;--crim2:light-dark(#fbeaf1,#3a1428);
+--ok:#1f8a4c;--ok2:light-dark(#e6f5ec,#123524);--card:light-dark(#f4f6fa,#121e42);--line:light-dark(#dfe3ec,#26365f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+.top{background:var(--blue);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.top .in{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.kicker{font-size:14px;opacity:.85;margin-bottom:8px}
+.top h1{font-size:clamp(28px,4.6vw,44px)}
+.top p{margin:10px 0 0;max-width:60ch;opacity:.92}
+.ring{width:150px;height:150px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:800 34px "Red Hat Display",sans-serif;display:block}
+.ring span{font-size:13px;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:1000px;margin:auto;display:flex;gap:8px;padding:10px max(5vw,16px);overflow-x:auto}
+nav button{flex:none;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Red Hat Text",sans-serif;cursor:pointer}
+nav button[aria-current=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav button small{font-weight:500;opacity:.8;margin-left:6px}
+main{max-width:1000px;margin:auto;padding:28px max(5vw,16px) 56px}
+.sec-h{display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font-size:clamp(24px,3vw,32px)}
+.sec-h p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.q{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.q .n{font:700 13px "Red Hat Display",sans-serif;color:var(--crim);margin-bottom:4px}
+.q .st{font-weight:600;font-size:17px;margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.col{flex-direction:column}
+.opt{min-height:44px;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Red Hat Text",sans-serif;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible,nav button:focus-visible,.btn:focus-visible{outline:3px solid var(--crim);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok2);border-color:var(--ok);color:var(--ink);font-weight:600}
+.opt.wrong{background:var(--crim2);border-color:var(--crim)}
+.fb{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok2)}.fb.no{background:var(--crim2)}
+.fb b{font-family:"Red Hat Display",sans-serif}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;font:600 15px "Red Hat Text",sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.sum{background:var(--blue2);border-radius:14px;padding:22px}
+.sum h2{font-size:28px;margin-bottom:6px}
+.bars{display:grid;gap:10px;margin-top:16px}
+.bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--blue);border-radius:6px}
+.bar .p{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:22px}
+@media(max-width:600px){.top .in{grid-template-columns:1fr}.ring{width:120px;height:120px}.bar{grid-template-columns:1fr 3.5em}.bar .t{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:no-preference){.ring circle.fg{transition:stroke-dashoffset .5s ease}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div>
+    <div class="kicker">Investigación Aplicada y Titulación · UCSG TEC</div>
+    <h1>Práctica: técnicas de recolección de información</h1>
+    <p>Cuatro secciones con retroalimentación inmediata: errores de redacción, tipos de pregunta, elección de técnica y ética del trabajo de campo.</p>
+  </div>
+  <div class="ring" aria-live="polite">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="12"/>
+    <circle class="fg" id="rg" cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+    <div class="v"><b id="sc">0</b><span id="sc2">de 0 aciertos</span></div>
+  </div>
+</div></header>
+<nav><div class="in" id="nav"></div></nav>
+<main id="main"></main>
+<script>
+{
+const DATA = {"note": "Ejercicios de práctica elaborados para la clase, sin carácter oficial. Las respuestas no se guardan ni se envían: el puntaje es solo para tu autoevaluación.", "secs": [{"short": "Errores", "title": "Detecta el error de la pregunta", "lab": "Pregunta", "desc": "Identifica qué problema tiene cada pregunta de cuestionario. Una de ellas está bien redactada.", "o": ["Ambigua", "Sugestiva", "Doble pregunta", "Lenguaje técnico", "Opciones incompletas", "Correcta"], "items": [{"q": "¿No le parece que nuestro excelente servicio merece una buena calificación?", "a": 1, "e": "Induce la respuesta («excelente», «no le parece»). Mejor: «¿Cómo calificaría el servicio recibido?» con una escala."}, {"q": "¿Usa usted el servicio con frecuencia?", "a": 0, "e": "«Con frecuencia» significa cosas distintas para cada persona. Mejor: «En el último mes, ¿cuántas veces usó el servicio?»."}, {"q": "¿Está satisfecho con la rapidez y la amabilidad del personal?", "a": 2, "e": "Pregunta por dos cosas a la vez: alguien puede estar satisfecho con una y no con la otra. Sepárala en dos preguntas."}, {"q": "¿Considera adecuado el lead time del proceso de fulfillment?", "a": 3, "e": "Usa jerga que el encuestado puede no entender. Mejor: «¿Cuánto tiempo tardó en recibir su pedido?»."}, {"q": "¿Cuál es su edad?  □ 18 a 25  □ 26 a 35", "a": 4, "e": "Faltan opciones para menores de 18 y mayores de 35. Las opciones deben cubrir todos los casos sin superponerse."}, {"q": "En el último mes, ¿cuántas veces visitó la agencia?  □ Ninguna  □ 1 a 2  □ 3 a 4  □ 5 o más", "a": 5, "e": "Periodo claro, lenguaje sencillo y opciones completas que no se superponen."}, {"q": "Todos saben que la atención es lenta; ¿cuánto tiempo esperó usted?", "a": 1, "e": "La introducción condiciona la respuesta. Pregunta solo por el tiempo de espera, sin juicios previos."}, {"q": "¿Qué opina del local, los precios y los horarios?", "a": 2, "e": "Mezcla tres temas en una sola pregunta. Haz una pregunta por tema."}]}, {"short": "Tipos", "title": "¿Qué tipo de pregunta es?", "lab": "Pregunta", "desc": "Clasifica cada pregunta según su formato de respuesta.", "o": ["Cerrada (Sí/No)", "Escala de valoración", "Selección múltiple", "Abierta breve"], "items": [{"q": "¿Recomendaría este servicio a un familiar?  Sí / No", "a": 0, "e": "Dos opciones fijas: pregunta cerrada dicotómica, fácil de codificar."}, {"q": "Del 1 al 5, ¿qué tan satisfecho está con el tiempo de espera?", "a": 1, "e": "Mide el nivel de satisfacción en una escala ordenada."}, {"q": "¿Qué medios de pago utiliza? (marque todos los que correspondan)", "a": 2, "e": "Permite elegir varias opciones dentro de una lista."}, {"q": "¿Qué sugerencia haría para mejorar la atención?", "a": 3, "e": "Recoge una respuesta con las propias palabras del participante."}, {"q": "Indique su grado de acuerdo: «El personal explica los trámites con claridad»", "a": 1, "e": "Escala de acuerdo tipo Likert (de totalmente en desacuerdo a totalmente de acuerdo)."}, {"q": "¿Ha presentado algún reclamo en los últimos seis meses?  Sí / No", "a": 0, "e": "Respuesta cerrada con dos opciones y un periodo bien definido."}]}, {"short": "Técnica", "title": "¿Qué técnica usarías?", "lab": "Necesidad", "desc": "Elige la técnica de recolección más adecuada para cada necesidad de información.", "o": ["Encuesta", "Entrevista", "Revisión documental"], "items": [{"q": "Conocer qué porcentaje de clientes está satisfecho con el horario de atención.", "a": 0, "e": "Un porcentaje de muchas personas se obtiene con un cuestionario estructurado."}, {"q": "Comprender cómo decide la jefa de bodega cuándo reponer productos.", "a": 1, "e": "Un proceso de decisión se comprende conversando con un informante clave."}, {"q": "Verificar qué establece el manual de procedimientos de caja.", "a": 2, "e": "La fuente es un documento institucional: se analiza con una ficha de revisión."}, {"q": "Identificar cuántos reclamos se registraron por mes en 2025.", "a": 2, "e": "Los registros administrativos ya contienen esa información; no hace falta preguntar a nadie."}, {"q": "Conocer las experiencias del personal con el nuevo sistema informático.", "a": 1, "e": "Las experiencias y percepciones requieren profundidad: entrevista con guía de preguntas."}, {"q": "Medir la frecuencia de uso de la aplicación móvil entre 60 socios.", "a": 0, "e": "Frecuencias en un grupo amplio: encuesta con preguntas cerradas."}]}, {"short": "Ética y campo", "title": "Ética y trabajo de campo", "lab": "Afirmación", "desc": "Indica si cada afirmación es verdadera o falsa.", "o": ["Verdadero", "Falso"], "items": [{"q": "Si la gerencia autorizó el estudio, ya no hace falta pedir consentimiento a cada participante.", "a": 1, "e": "El permiso institucional da acceso a la organización, pero no reemplaza el consentimiento voluntario de cada persona."}, {"q": "Una cita breve en el informe debe proteger la identidad del entrevistado.", "a": 0, "e": "Se usan códigos o seudónimos (por ejemplo, «Informante 2») para resguardar la confidencialidad."}, {"q": "En una práctica de aula se pueden recolectar datos personales reales de clientes sin permiso, porque es solo un ejercicio.", "a": 1, "e": "En el aula se usan datos simulados si no existen permisos; la protección de datos personales aplica siempre."}, {"q": "La prueba piloto sirve para detectar preguntas confusas antes de la aplicación definitiva.", "a": 0, "e": "El piloto revela problemas de redacción, instrucciones, extensión y comprensión."}, {"q": "Respaldar diariamente los datos recolectados es parte del control de calidad.", "a": 0, "e": "El respaldo evita pérdidas y forma parte de la revisión diaria de la información."}, {"q": "El participante puede retirarse del estudio en cualquier momento.", "a": 0, "e": "La participación es voluntaria: retirarse no debe tener consecuencias para la persona."}, {"q": "Si una respuesta no coincide con lo que esperábamos, se puede omitir del análisis.", "a": 1, "e": "Seleccionar respuestas por conveniencia distorsiona los resultados. Se respeta el sentido original de lo dicho."}]}]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total = DATA.secs.reduce((a,s)=>a+s.items.length,0);
+let ans = {}; // key "s-i" -> chosen index
+let cur = 0;
+const key = (s,i) => s+'-'+i;
+const correctIn = s => DATA.secs[s].items.reduce((a,it,i)=>a+(ans[key(s,i)]===it.a?1:0),0);
+const answeredIn = s => DATA.secs[s].items.filter((it,i)=>key(s,i) in ans).length;
+function score(){
+  const ok = DATA.secs.reduce((a,s,i)=>a+correctIn(i),0);
+  document.getElementById('sc').textContent = ok;
+  document.getElementById('sc2').textContent = 'de ' + total + ' aciertos';
+  document.getElementById('rg').style.strokeDashoffset = 326.7*(1-ok/total);
+}
+function renderNav(){
+  const tabs = DATA.secs.map((s,i)=>`<button data-s="${i}" aria-current="${i===cur}">${esc(s.short)}<small>${answeredIn(i)}/${s.items.length}</small></button>`).join('')
+    + `<button data-s="${DATA.secs.length}" aria-current="${cur===DATA.secs.length}">Resultados</button>`;
+  document.getElementById('nav').innerHTML = tabs;
+}
+function renderSec(){
+  const m = document.getElementById('main');
+  if (cur === DATA.secs.length){
+    const ok = DATA.secs.reduce((a,s,i)=>a+correctIn(i),0);
+    const pct = Math.round(ok/total*100);
+    const msg = pct>=85 ? 'Excelente dominio del tema.' : pct>=70 ? 'Buen avance: revisa las explicaciones de tus errores.' : 'Vuelve a las secciones con menos aciertos y lee la retroalimentación de cada error.';
+    m.innerHTML = `<div class="sum"><h2>${ok} de ${total} aciertos (${pct} %)</h2><p>${msg}</p>
+      <div class="bars">${DATA.secs.map((s,i)=>{const p=Math.round(correctIn(i)/s.items.length*100);return `<div class="bar"><span>${esc(s.short)}</span><div class="t"><i style="width:${p}%"></i></div><span class="p">${correctIn(i)}/${s.items.length}</span></div>`}).join('')}</div>
+      <div class="row"><button class="btn" id="again">Reintentar todo</button></div></div>
+      <p class="note">${esc(DATA.note)}</p>`;
+    return;
+  }
+  const s = DATA.secs[cur];
+  m.innerHTML = `<div class="sec-h"><div><h2>${esc(s.title)}</h2><p>${esc(s.desc)}</p></div></div>` +
+    s.items.map((it,i)=>{
+      const k = key(cur,i), done = k in ans;
+      const opts = (it.o || s.o).map((o,j)=>{
+        let cls = 'opt';
+        if (done){ if (j===it.a) cls+=' right'; else if (j===ans[k]) cls+=' wrong'; }
+        return `<button class="${cls}" data-k="${k}" data-j="${j}" ${done?'disabled':''}>${esc(o)}</button>`;
+      }).join('');
+      const good = done && ans[k]===it.a;
+      return `<div class="q"><div class="n">${esc(s.lab)} ${i+1}</div><div class="st">${esc(it.q)}</div>
+        <div class="opts ${(it.o||s.o).some(o=>o.length>34)?'col':''}">${opts}</div>
+        <div class="fb ${done?'show '+(good?'ok':'no'):''}"><b>${done?(good?'Correcto. ':'Revisa: '):''}</b>${done?esc(it.e):''}</div></div>`;
+    }).join('') +
+    `<div class="row">${cur>0?'<button class="btn ghost" id="prev">Sección anterior</button>':''}<button class="btn" id="next">${cur<DATA.secs.length-1?'Siguiente sección':'Ver resultados'}</button><button class="btn ghost" id="reset">Reiniciar esta sección</button></div>`;
+}
+function render(){ renderNav(); renderSec(); score(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s !== undefined){ cur = +b.dataset.s; render(); window.scrollTo({top:0}); return; }
+  if (b.dataset.k){ if (b.dataset.k in ans) return; ans[b.dataset.k] = +b.dataset.j; render(); return; }
+  if (b.id==='next'){ cur++; render(); window.scrollTo({top:0}); }
+  if (b.id==='prev'){ cur--; render(); window.scrollTo({top:0}); }
+  if (b.id==='reset'){ DATA.secs[cur].items.forEach((it,i)=>delete ans[key(cur,i)]); render(); }
+  if (b.id==='again'){ ans = {}; cur = 0; render(); window.scrollTo({top:0}); }
+});
+render();
+}
+</script>
+</body>
+</html>
